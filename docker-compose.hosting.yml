@@ -1,0 +1,20 @@
+# Example override for hosting behind nginx on a shared Docker network.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.hosting.yml up -d
+services:
+  app:
+    ports: []
+    environment:
+      TZ: Pacific/Port_Moresby
+      APP_ENV: production
+    networks:
+      - hosting
+  worker:
+    environment:
+      TZ: Pacific/Port_Moresby
+    networks:
+      - hosting
+
+networks:
+  hosting:
+    external: true
+    name: hosting

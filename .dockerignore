@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+bin/
+*.db
+*.sqlite
+*.sqlite3
+loadtest/
+deploy/
+README.md
+coverage.out
+coverage.html
+.DS_Store

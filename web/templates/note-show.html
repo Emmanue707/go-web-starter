@@ -1,0 +1,12 @@
+{{define "note-show-main"}}
+<article class="note">
+  <h1>{{.Note.Title}}</h1>
+  <p class="meta"><small>Updated {{.Note.UpdatedAt}}</small></p>
+  <div class="note-body">{{.Note.Body}}</div>
+  <form method="post" action="/notes/{{.Note.ID}}/delete" onsubmit="return confirm('Delete this note?');">
+    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+    <button type="submit" class="danger">Delete</button>
+  </form>
+  <p><a href="/notes">&larr; All notes</a></p>
+</article>
+{{end}}
