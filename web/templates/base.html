@@ -1,0 +1,65 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{if .Title}}{{.Title}} · {{end}}{{.AppName}}</title>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="{{asset "app.css"}}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">{{.AppName}}</a>
+      <nav class="nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          {{if .LoggedIn}}
+          <li><a href="/notes">Notes</a></li>
+          {{end}}
+        </ul>
+      </nav>
+      <nav class="nav auth-nav" aria-label="Account">
+        <ul>
+          {{if .LoggedIn}}
+          <li><span class="meta">{{.UserEmail}}</span></li>
+          <li>
+            <form method="post" action="/logout" class="inline-logout">
+              <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+              <button type="submit">Log out</button>
+            </form>
+          </li>
+          {{else}}
+          <li><a href="/login">Log in</a></li>
+          <li><a href="/register">Register</a></li>
+          {{end}}
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-toggle-label">Theme</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="container main">
+    {{include .MainPartial .}}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p><small>&copy; {{.Year}} {{.AppName}}</small></p>
+    </div>
+  </footer>
+  <script src="{{asset "app.js"}}" defer></script>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,44 @@
+{{define "notes-main"}}
+<section>
+  <h1>Notes</h1>
+  {{if .Flash}}
+  <p class="flash" role="status">{{if eq .Flash "deleted"}}Note deleted.{{else if eq .Flash "email_queued"}}Test email job queued.{{else if eq .Flash "missing"}}Title and body are required.{{else}}{{.Flash}}{{end}}</p>
+  {{end}}
+  <form class="stack-form" method="post" action="/notes">
+    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+    <h2>New note</h2>
+    <label for="title">Title</label>
+    <input id="title" name="title" required maxlength="500">
+    <label for="body">Body</label>
+    <textarea id="body" name="body" required rows="4"></textarea>
+    <button type="submit">Create note</button>
+  </form>
+  <form class="inline-form" method="post" action="/demo/send-email">
+    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+    <label for="demo-email">Send test email (queues job)</label>
+    <input id="demo-email" name="to" type="email" placeholder="demo@example.local" value="demo@example.local">
+    <button type="submit">Queue email</button>
+  </form>
+  <h2>Your notes</h2>
+  <ul class="card-list">
+    {{range .Notes}}
+    <li class="card">
+      <h3><a href="/notes/{{.ID}}">{{.Title}}</a></h3>
+      <p>{{.Body}}</p>
+      <p class="meta"><small>{{.CreatedAt}}</small></p>
+    </li>
+    {{else}}
+    <li class="card"><p>No notes yet.</p></li>
+    {{end}}
+  </ul>
+  {{include "pagination-nav" .Nav}}
+</section>
+{{end}}
+
+{{define "pagination-nav"}}
+<nav class="pagination" aria-label="Pagination">
+  {{if .HasPrev}}<a href="{{.PrevURL}}">Previous</a>{{end}}
+  <span>Page {{.Page}}{{if .TotalPages}} of {{.TotalPages}}{{end}}</span>
+  {{if .HasNext}}<a href="{{.NextURL}}">Next</a>{{end}}
+</nav>
+{{end}}
